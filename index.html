@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="折光 REFRACT — 一个关于代码、设计与生活碎片的个人博客。在理性与感性之间，记录思考的每一次折射。">
+<meta name="theme-color" content="#f6f5f1">
+<title>折光 REFRACT — 个人博客</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ 噪点 / 光晕装饰层 ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="折光首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 3 L37 33 H3 L20 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M20 13 L29 29 H11 L20 13Z" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="20" cy="26" r="2.2" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-text">
+      <strong>折光</strong>
+      <small>REFRACT</small>
+    </span>
+  </a>
+
+  <nav class="main-nav" id="mainNav" aria-label="主导航">
+    <a href="#top" class="nav-link active"><span class="nav-num">01</span>首页</a>
+    <a href="#journal" class="nav-link"><span class="nav-num">02</span>文章</a>
+    <a href="#about" class="nav-link"><span class="nav-num">03</span>关于</a>
+    <a href="#contact" class="nav-link"><span class="nav-num">04</span>联系</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="切换深色/浅色模式" title="切换主题">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>
+    </button>
+    <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ 首屏 ============ -->
+<main>
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+
+    <div class="hero-copy">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span><span class="mono">PERSONAL JOURNAL &nbsp;/&nbsp; EST. 2026</span></div>
+
+      <h1 class="hero-title reveal reveal-delay-1">
+        在代码与诗意之间<span class="title-comma">，</span><br>
+        寻找<span class="title-accent">第三种</span>可能<span class="title-dot">。</span>
+      </h1>
+
+      <p class="hero-desc reveal reveal-delay-2">
+        这里存放我的思考切片——关于技术、设计，以及那些<em>无法被归类</em>的日常瞬间。<br class="desktop-only">
+        让理性与感性在此交汇，折射出一点微光。
+      </p>
+
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#journal" class="btn btn-primary">
+          <span>阅读文章</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#about" class="btn btn-ghost"><span>关于我</span><span class="btn-arrow">↗</span></a>
+      </div>
+
+      <div class="hero-meta reveal reveal-delay-4">
+        <div class="meta-item"><span class="mono meta-num">24</span><span class="meta-label">篇文章</span></div>
+        <div class="meta-sep"></div>
+        <div class="meta-item"><span class="mono meta-num">08</span><span class="meta-label">个分类</span></div>
+        <div class="meta-sep"></div>
+        <div class="meta-item"><span class="mono meta-num">∞</span><span class="meta-label">好奇心</span></div>
+      </div>
+    </div>
+
+    <!-- 艺术视觉：几何构成 -->
+    <div class="hero-visual reveal reveal-delay-2" aria-hidden="true">
+      <div class="visual-frame">
+        <div class="v-ring v-ring-1"></div>
+        <div class="v-ring v-ring-2"></div>
+        <div class="v-ring v-ring-3"></div>
+        <div class="v-triangle"></div>
+        <div class="v-circle"></div>
+        <div class="v-bar"></div>
+        <div class="v-cross v-cross-1">+</div>
+        <div class="v-cross v-cross-2">+</div>
+        <div class="v-label mono">FIG. 01 — REFRACTION</div>
+        <div class="v-caption mono">A STUDY OF<br>LIGHT &amp; THOUGHT</div>
+      </div>
+      <div class="visual-note mono">01 / 03</div>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <a href="#journal" class="scroll-cue" aria-label="向下滚动">
+      <span class="mono">SCROLL TO EXPLORE</span>
+      <span class="scroll-line"><i></i></span>
+    </a>
+    <div class="hero-coord mono">31°14′N &nbsp; 121°28′E</div>
+  </div>
+</section>
+
+<!-- ============ 文章 ============ -->
+<section class="section journal" id="journal">
+  <div class="section-head reveal">
+    <div class="section-head-left">
+      <span class="section-index mono">02 / JOURNAL</span>
+      <h2 class="section-title">最近的<span class="italic-accent">思考</span></h2>
+    </div>
+    <p class="section-desc">写作是我整理混乱的方式。<br>这些文字，是我留下的路标。</p>
+  </div>
+
+  <div class="post-grid">
+
+    <article class="post-card card-featured reveal">
+      <a href="posts/detail.html" class="post-link">
+        <div class="post-visual visual-1">
+          <span class="post-visual-num mono">01</span>
+          <div class="pv-shape pv-shape-a"></div>
+          <div class="pv-shape pv-shape-b"></div>
+          <div class="pv-shape pv-shape-c"></div>
+          <span class="post-visual-tag mono">FEATURED</span>
+        </div>
+        <div class="post-body">
+          <div class="post-meta"><span class="mono">2026.11.28</span><span class="dot-sep"></span><span>设计与技术</span><span class="dot-sep"></span><span class="mono">8 MIN</span></div>
+          <h3 class="post-title">当界面开始呼吸：关于数字产品中的「克制美学」</h3>
+          <p class="post-excerpt">我们总在讨论如何添加更多功能、更多动效、更多视觉冲击。但也许真正高级的设计，恰恰来自于知道什么时候停下……</p>
+          <span class="read-more">阅读全文 <span class="rm-arrow">→</span></span>
+        </div>
+      </a>
+    </article>
+
+    <article class="post-card reveal reveal-delay-1">
+      <a href="posts/detail.html" class="post-link">
+        <div class="post-visual visual-2">
+          <span class="post-visual-num mono">02</span>
+          <div class="pv-lines"></div>
+          <div class="pv-blob"></div>
+        </div>
+        <div class="post-body">
+          <div class="post-meta"><span class="mono">2026.11.12</span><span class="dot-sep"></span><span>编程随想</span><span class="dot-sep"></span><span class="mono">5 MIN</span></div>
+          <h3 class="post-title">代码作为一种写作：论程序员的表达式</h3>
+          <p class="post-excerpt">好的代码和好的文章一样，都需要节奏、留白，以及一种恰到好处的诚实。</p>
+          <span class="read-more">阅读全文 <span class="rm-arrow">→</span></span>
+        </div>
+      </a>
+    </article>
+
+    <article class="post-card reveal reveal-delay-2">
+      <a href="posts/detail.html" class="post-link">
+        <div class="post-visual visual-3">
+          <span class="post-visual-num mono">03</span>
+          <div class="pv-orbit"></div>
+          <div class="pv-dot"></div>
+          <div class="pv-square"></div>
+        </div>
+        <div class="post-body">
+          <div class="post-meta"><span class="mono">2026.10.30</span><span class="dot-sep"></span><span>生活观察</span><span class="dot-sep"></span><span class="mono">6 MIN</span></div>
+          <h3 class="post-title">深夜散步时，我在想些什么</h3>
+          <p class="post-excerpt">城市在夜里会露出另一副面孔。路灯、便利店、和那些同样睡不着的人。</p>
+          <span class="read-more">阅读全文 <span class="rm-arrow">→</span></span>
+        </div>
+      </a>
+    </article>
+
+  </div>
+
+  <div class="journal-foot reveal">
+    <a href="posts/detail.html" class="btn btn-outline">浏览全部文章 <span>↗</span></a>
+  </div>
+</section>
+
+<!-- ============ 关于 ============ -->
+<section class="section about" id="about">
+  <div class="about-inner">
+
+    <div class="about-visual reveal">
+      <div class="about-portrait">
+        <div class="portrait-grid"></div>
+        <div class="portrait-shape"></div>
+        <span class="portrait-index mono">FIG. 02</span>
+        <span class="portrait-caption mono">THE AUTHOR<br>/ 2026</span>
+      </div>
+      <div class="about-sticker mono">好奇心<br>驱动型<br>生物</div>
+    </div>
+
+    <div class="about-copy">
+      <span class="section-index mono reveal">03 / ABOUT</span>
+      <h2 class="section-title reveal reveal-delay-1">你好，我是<span class="italic-accent">一位创作者</span>。</h2>
+      <p class="about-lead reveal reveal-delay-2">开发者 / 设计爱好者 / 长期主义者。<br>对世界保持着不合时宜的好奇。</p>
+      <p class="about-text reveal reveal-delay-2">我热衷于探索技术与人文的交汇处——用代码构建工具，用设计传递温度，用文字保存思考。相信好的作品应该既理性又感性，既实用又动人。</p>
+      <p class="about-text reveal reveal-delay-3">这个博客是我的一方试验田。没有固定的主题，只有持续的好奇。如果你也在此找到共鸣，那便是它存在的意义。</p>
+
+      <div class="skills reveal reveal-delay-3">
+        <span class="skill-tag">Frontend</span>
+        <span class="skill-tag">Design Systems</span>
+        <span class="skill-tag">Creative Coding</span>
+        <span class="skill-tag">Writing</span>
+        <span class="skill-tag">Photography</span>
+      </div>
+
+      <a href="#contact" class="text-link reveal reveal-delay-4">和我聊聊 <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 引言 / 分隔 ============ -->
+<section class="quote-section">
+  <div class="quote-inner reveal">
+    <span class="quote-mark">“</span>
+    <blockquote>我们不只是技术的使用者，<br>更是意义的<span>编织者</span>。</blockquote>
+    <span class="quote-attr mono">— A NOTE TO MYSELF, 2026</span>
+  </div>
+</section>
+
+<!-- ============ 联系 ============ -->
+<section class="section contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-top reveal">
+      <span class="section-index mono">04 / CONTACT</span>
+      <h2 class="contact-title">有想法？<br><span class="italic-accent">聊聊看。</span></h2>
+      <p class="contact-desc">无论是合作、交流，或者只是想打个招呼，<br>我都很乐意听到你的声音。</p>
+      <a href="mailto:hello@example.com" class="btn btn-primary btn-large">
+        <span>发送邮件</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="contact-links reveal reveal-delay-1">
+      <a href="https://github.com" target="_blank" rel="noopener" class="contact-link"><span>GitHub</span><span>↗</span></a>
+      <a href="#" class="contact-link"><span>微博</span><span>↗</span></a>
+      <a href="#" class="contact-link"><span>即刻</span><span>↗</span></a>
+      <a href="mailto:hello@example.com" class="contact-link"><span>Email</span><span>↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 3 L37 33 H3 L20 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M20 13 L29 29 H11 L20 13Z" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="20" cy="26" r="2.2" fill="currentColor"/></svg>
+      </span>
+      <div><strong>折光 REFRACT</strong><span class="mono">© 2026 — ALL RIGHTS RESERVED</span></div>
+    </div>
+    <div class="footer-center mono">MADE WITH <span class="heart">♥</span> &amp; CURIOSITY</div>
+    <a href="#top" class="back-top mono">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
